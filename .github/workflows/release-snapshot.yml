@@ -96,10 +96,7 @@ jobs:
           repository: Fiestaboard/FiestaBoard
           ref: ${{ steps.parse.outputs.tag }}
           path: .fiestaboard-src
-          sparse-checkout: |
-            docs
-            plugin-registry.json
-            plugin-previews.json
+          sparse-checkout: docs
           sparse-checkout-cone-mode: false
 
       - name: Bail out if version already snapshotted
@@ -127,23 +124,6 @@ jobs:
           else
             echo "created=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Refresh current docs from tag (same allowlist as pull-docs.mjs)
-        if: steps.version.outputs.created == 'true'
-        run: |
-          set -euo pipefail
-          # docs/** minus docs/internal/** -> docs/**  (mirror: deletions
-          # propagate). docs/README.md is this repo's generated banner and
-          # docs/.source-sha is rewritten below — keep both out of the mirror.
-          rsync -a --delete \
-            --exclude='/internal/' --exclude='/.source-sha' --exclude='/README.md' \
-            .fiestaboard-src/docs/ docs/
-          rm -rf docs/internal
-          mkdir -p data
-          cp .fiestaboard-src/plugin-registry.json data/plugin-registry.json
-          cp .fiestaboard-src/plugin-previews.json data/plugin-previews.json
-          git -C .fiestaboard-src rev-parse HEAD > docs/.source-sha
-          rm -rf .fiestaboard-src
 
       - name: Setup Node
         if: steps.version.outputs.created == 'true'
@@ -175,12 +155,12 @@ jobs:
               f.write("\n")
           EOF
           fi
-          npx docusaurus docs:version "$DOCS_VERSION"
-          # docs:version copies docs/ verbatim; the banner README and
-          # .source-sha are working-tree metadata, not part of a snapshot
-          # (imported production snapshots contain neither).
-          rm -f "versioned_docs/version-$DOCS_VERSION/README.md" \
-                "versioned_docs/version-$DOCS_VERSION/.source-sha"
+          node scripts/cut-release-snapshot.mjs .fiestaboard-src/docs "$DOCS_VERSION"
+          rm -rf .fiestaboard-src
+          if [ -n "$(git status --porcelain -- docs data)" ]; then
+            echo "::error::A release snapshot must not change current synced docs or data."
+            exit 1
+          fi
 
       # Cutting a version moves the site's whole URL surface: the new version
       # takes over the unprefixed /docs/*, the previous latest gains its own
@@ -218,7 +198,7 @@ jobs:
           set -euo pipefail
           git config user.name "FiestaBoard CI"
           git config user.email "ci@fiestaboard.app"
-          git add -A -- docs versioned_docs versioned_sidebars versions.json data tests/baseline.json
+          git add -A -- versioned_docs versioned_sidebars versions.json tests/baseline.json
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"

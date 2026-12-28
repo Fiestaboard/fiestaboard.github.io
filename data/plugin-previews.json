@@ -129,6 +129,19 @@
         }
       ]
     },
+    "busy_bar": {
+      "teaser": "BUSY BAR",
+      "previews": [
+        {
+          "device_type": "note",
+          "rows": [
+            "   BUSY BAR    ",
+            " ON YOUR DESK  ",
+            "    {63}{64}{65}{66}{67}{68}{69}    "
+          ]
+        }
+      ]
+    },
     "calendar_sub": {
       "teaser": "APR 3 3:30 PM",
       "previews": [
@@ -963,6 +976,43 @@
             "{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}",
             "TORNADO WARNING",
             "{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}{63}"
+          ]
+        }
+      ]
+    },
+    "lucasfilm_quotes": {
+      "teaser": "IT'S A TRAP!",
+      "previews": [
+        {
+          "device_type": "note",
+          "rows": [
+            " IT'S A TRAP!  ",
+            "               ",
+            "   - ACKBAR    "
+          ]
+        },
+        {
+          "device_type": "flagship",
+          "rows": [
+            " HOKEY RELIGIONS AND  ",
+            "ANCIENT WEAPONS ARE NO",
+            "   MATCH FOR A GOOD   ",
+            "BLASTER AT YOUR SIDE, ",
+            "         KID.         ",
+            "      - HAN SOLO      "
+          ]
+        },
+        {
+          "device_type": "note_array",
+          "notes_wide": 2,
+          "notes_tall": 2,
+          "rows": [
+            "                              ",
+            " SNAKES. WHY'D IT HAVE TO BE  ",
+            "           SNAKES?            ",
+            "                              ",
+            "       - INDIANA JONES        ",
+            "                              "
           ]
         }
       ]

@@ -931,8 +931,8 @@
     },
     {
       "id": "ulanzi_tc002",
-      "name": "Ulanzi TC002 (AWTRIX NG)",
-      "description": "Show your FiestaBoard pages on a Ulanzi TC002 running AWTRIX NG, as an app in its rotation, over your local network. 3 rows of 13 in the 3x5 font, colours and LED transitions.",
+      "name": "Ulanzi TC002",
+      "description": "Show your FiestaBoard pages on a Ulanzi TC002 running AWTRIX NG, as an app in its rotation, over your local network. 3 rows of 13 in the 3x5 font, colours and LED transitions. Optionally the clock rotates a collection's pages itself, switchable with its buttons.",
       "repository": "https://github.com/rummeyer/fiestaboard-output--ulanzi-tc002",
       "author": "Oliver Rummeyer",
       "fiestaboard_version": ">=10.0.0",
@@ -941,11 +941,9 @@
       "plugin_type": "output",
       "display": {
         "category": "LED matrices",
-        "manufacturer": "Ulanzi",
-        "models": [
-          "TC002"
-        ],
         "keywords": [
+          "Ulanzi",
+          "TC002",
           "AWTRIX",
           "AWTRIX NG",
           "pixel clock",
@@ -953,6 +951,43 @@
         ]
       },
       "added": "2026-10-26"
+    },
+    {
+      "id": "lucasfilm_quotes",
+      "name": "Lucasfilm Quotes",
+      "description": "A quote from Star Wars, Indiana Jones and other Lucasfilm movies on every refresh, signed with the character who said it. Only quotes that fit: short ones on a Note, long ones too on a Flagship. Filter by franchise, movie or character.",
+      "repository": "https://github.com/rummeyer/fiestaboard-plugin--lucasfilm-quotes",
+      "author": "Oliver Rummeyer",
+      "fiestaboard_version": ">=8.25.0",
+      "icon": "film",
+      "category": "entertainment",
+      "added": "2026-11-01"
+    },
+    {
+      "id": "busy_bar",
+      "name": "BUSY Bar",
+      "description": "Show your FiestaBoard pages on a BUSY Bar over your local network. 3 rows of 18 in the 3x5 font, colors and animated canvases. Optionally the bar's scroll wheel switches between a collection's pages.",
+      "repository": "https://github.com/omarpr/fiestaboard-output--busy-bar",
+      "author": "omarpr",
+      "fiestaboard_version": ">=10.3.0",
+      "icon": "rectangle-horizontal",
+      "category": "output",
+      "plugin_type": "output",
+      "display": {
+        "category": "LED matrices",
+        "manufacturer": "BUSY",
+        "models": [
+          "BUSY Bar"
+        ],
+        "keywords": [
+          "BUSY Bar",
+          "busy light",
+          "focus timer",
+          "LED matrix",
+          "desk"
+        ]
+      },
+      "added": "2026-12-25"
     }
   ]
 }
